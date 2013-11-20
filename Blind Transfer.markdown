@@ -1,0 +1,38 @@
+
+
+>    [Dialogue.java](http://gl.s.nuecho.com/rivr/cookbook/blob/transfer-blind/src/main/java/com/nuecho/rivr/cookbook/dialogue/Dialogue.java):
+
+```java
+//Bind transfer
+BlindTransfer blindTransfer = new BlindTransfer("blind-transfer", "sip:test@example.com");
+VoiceXmlInputTurn inputTurn = DialogueUtils.doTurn(blindTransfer, context);
+
+if (VoiceXmlEvent.hasEvent(VoiceXmlEvent.CONNECTION_DISCONNECT_TRANSFER, inputTurn.getEvents())) {
+    context.getLogger().info("Transfer done");
+} else {
+    context.getLogger().info("Something went wrong with the transfer.");
+}
+```
+
+
+
+---------------------------
+
+#### Running this example
+You can [browse](http://gl.s.nuecho.com/rivr/cookbook/tree/transfer-blind) the complete code for this example at GitHub.This is a complete working application that you can build and run for yourself.
+
+You can also clone the Rivr Cookbook repository and checkout this example:
+
+`git clone -b transfer-blind git@gl.s.nuecho.com:rivr/cookbook.git`
+
+Then, to build and run it:
+
+`cd cookbook`
+
+`./gradlew jettyRun`
+
+The VoiceXML dialogue should be available at 
+[http://localhost:8080/rivr-cookbook/dialogue](http://localhost:8080/rivr-cookbook/dialogue)
+
+To stop the application, press Control-C in the console.
+
