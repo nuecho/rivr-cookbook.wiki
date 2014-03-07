@@ -60,6 +60,8 @@ _A collection a various recipes explaining how to achieve various tasks with Rvi
 
 1. Other recipes
 
+    1. Getting information from HTTP
+        1. [[Extracting HTTP parameters]]
     1. Getting information from the platform
         1. [[Getting CLID and DNIS]]
 
