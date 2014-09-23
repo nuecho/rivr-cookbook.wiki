@@ -1,6 +1,6 @@
 
-
-GVP Call UUID is exposed under `session.connection.uuid`.  We use a `Script` turn to retrieve it:
+Genesys GVP Call UUID is exposed under `session.connection.uuid`.
+Avaya AEP UCID is exposed under `session.avaya.ucid`. We use a `Script` turn to retrieve it:
 
 >    [_Dialogue.java_](https://github.com/nuecho/rivr-cookbook/blob/genesys-gvp-uuid/src/main/java/com/nuecho/rivr/cookbook/dialogue/Dialogue.java):
 
