@@ -14,7 +14,7 @@ VoiceXmlInputTurn inputTurn = DialogueUtils.doTurn(consultationTransfer, context
 ```
 
 
-Now we have to deal with the result.  First, we check for events:
+Now we have to deal with the result. First, we check for events:
 
 >    [_Dialogue.java_](https://github.com/nuecho/rivr-cookbook/blob/transfer-consultation/src/main/java/com/nuecho/rivr/cookbook/dialogue/Dialogue.java):
 

@@ -60,6 +60,9 @@ _A collection a various recipes explaining how to achieve various tasks with Rvi
 
 1. Other recipes
 
+    1. Extending Rivr
+        1. [[Customizing an OutputTurn with VoiceXmlDocumentAdapter]]
+        1. [[Adding a custom log turn]]
     1. Getting information from HTTP
         1. [[Extracting HTTP parameters]]
     1. Getting information from the platform

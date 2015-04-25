@@ -1,6 +1,6 @@
 
 
-The `Pause` audio item is a way to generate a pause (i.e. a <break> element in VoiceXML).  The duration of the pause must be specified with a `Duration` which has some factory methods.
+The [`Pause`](http://nuecho.github.io/rivr/javadoc/com/nuecho/rivr/voicexml/turn/output/audio/Pause.html) audio item is a way to generate a pause (i.e. a <break> element in VoiceXML). The duration of the pause must be specified with a [`Duration`](http://nuecho.github.io/rivr/javadoc/com/nuecho/rivr/core/util/Duration.html) which has some factory methods.
 
 >    [_Dialogue.java_](https://github.com/nuecho/rivr-cookbook/blob/message-pause/src/main/java/com/nuecho/rivr/cookbook/dialogue/Dialogue.java):
 

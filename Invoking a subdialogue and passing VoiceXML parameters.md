@@ -3,8 +3,8 @@
 This example shows how to invoke a VoiceXML subdialogue which requires VoiceXML parameters (i.e.
 uses `<param>` elements).
 
-We proceed as with [[Invoking a subdialogue]] but we define some `Subdialogue.Parameter` objects.  Those 
-objects will be used to create the various `<param>` elements in the generated VoiceXML, so you can either 
+We proceed as with [[Invoking a subdialogue]] but we define some [`SubdialogueCall.Parameter`](http://nuecho.github.io/rivr/javadoc/com/nuecho/rivr/voicexml/turn/output/SubdialogueCall.Parameter.html) objects. Those
+objects will be used to create the various `<param>` elements in the generated VoiceXML, so you can either
 create them with a regular _value_ or with a JavaScript _expression_:
 
 >    [_Dialogue.java_](https://github.com/nuecho/rivr-cookbook/blob/subdialogue-invocation-voicexml-parameters/src/main/java/com/nuecho/rivr/cookbook/dialogue/Dialogue.java):
@@ -16,13 +16,13 @@ Parameter parameter3 = Parameter.createWithExpression("parameter3", "'string'");
 ```
 
 
-The `SubdialogueParameter.createWithValue()` expects the parameter name and a string value.  It will yield:
+The [`createWithValue`](http://nuecho.github.io/rivr/javadoc/com/nuecho/rivr/voicexml/turn/output/SubdialogueCall.Parameter.html#createWithValue(java.lang.String, java.lang.String)) expects the parameter name and a string value. It will yield:
 
 ```xml
     <param name="parameter1" value="string" />
 ```
 
-The `SubdialogueParameter.createWithExpression()` expects the parameter name and a JavaScript expression. The generated VoiceXML will be:
+The [`createWithExpression`](http://nuecho.github.io/rivr/javadoc/com/nuecho/rivr/voicexml/turn/output/SubdialogueCall.Parameter.html#createWithExpression(java.lang.String, java.lang.String)) expects the parameter name and a JavaScript expression. The generated VoiceXML will be:
 
 ```xml
     <param name="parameter2" expr="2+3" />

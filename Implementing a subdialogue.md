@@ -1,8 +1,8 @@
 
 
 To implement a subdialogue is not different from implementing a normal dialogue except that it must end with the
-`<return>` VoiceXML element instead of `<exit>`, `<disconnect>`.  To generate a `<return>`, our dialogue simply need to
-return a `Return`.  The return can either return named values (JavaScript values) or a VoiceXML event.
+`<return>` VoiceXML element instead of `<exit>`, `<disconnect>`. To generate a `<return>`, our dialogue simply need to
+return a [`Return`](http://nuecho.github.io/rivr/javadoc/com/nuecho/rivr/voicexml/turn/last/Return.html). The return can either return named values (JavaScript values) or a VoiceXML event.
 
 Our dialogue ask for two numbers:
 
@@ -14,8 +14,8 @@ try {
     int number2 = askNumber(context);
 ```
 
-    
-To return those numbers as well as their sum, we prepare a `VariableList`:
+
+To return those numbers as well as their sum, we prepare a [`VariableList`](http://nuecho.github.io/rivr/javadoc/com/nuecho/rivr/voicexml/turn/VariableList.html):
 
 >    [_Dialogue.java_](https://github.com/nuecho/rivr-cookbook/blob/subdialogue-implementation/src/main/java/com/nuecho/rivr/cookbook/dialogue/Dialogue.java):
 
@@ -31,12 +31,12 @@ We need to be careful with variable declarations. Here, since we have numbers, w
 will receive JavaScript numbers, not strings. The resulting VoiceXML will be something like:
 
 ```xml
-    <var name="number1" expr="12" /> 
-    <var name="number2" expr="10" /> 
-    <var name="sum" expr="22" /> 
+    <var name="number1" expr="12" />
+    <var name="number2" expr="10" />
+    <var name="sum" expr="22" />
 ```
 
-We can now pass the `VariableList` in the `Return`:
+We can now pass the [`VariableList`](http://nuecho.github.io/rivr/javadoc/com/nuecho/rivr/voicexml/turn/VariableList.html) in the [`Return`](http://nuecho.github.io/rivr/javadoc/com/nuecho/rivr/voicexml/turn/last/Return.html):
 
 >    [_Dialogue.java_](https://github.com/nuecho/rivr-cookbook/blob/subdialogue-implementation/src/main/java/com/nuecho/rivr/cookbook/dialogue/Dialogue.java):
 
@@ -46,7 +46,7 @@ return new Return("return", returnValues);
 ```
 
 
-We also show here how to return an event by using the other constructor. Event name is passed in the 
+We also show here how to return an event by using the other constructor. Event name is passed in the
 second parameter and message (optional) is passed in the third parameter:
 
 >    [_Dialogue.java_](https://github.com/nuecho/rivr-cookbook/blob/subdialogue-implementation/src/main/java/com/nuecho/rivr/cookbook/dialogue/Dialogue.java):

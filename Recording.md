@@ -2,7 +2,7 @@
 
 This example shows how to record a message from the caller.
 
-First, a `Recording` object must be created:
+First, a [`Recording`](http://nuecho.github.io/rivr/javadoc/com/nuecho/rivr/voicexml/turn/output/Recording.html) object must be created:
 
 >    [_Dialogue.java_](https://github.com/nuecho/rivr-cookbook/blob/simple-recording/src/main/java/com/nuecho/rivr/cookbook/dialogue/Dialogue.java):
 
@@ -11,7 +11,7 @@ Recording recording = new Recording();
 ```
 
 
-This object allows us to define the recording behaviour.  The `beep` property will make the beginning of the recording
+This object allows us to define the recording behaviour. The `beep` property will make the beginning of the recording
 start with a beep:
 
 >    [_Dialogue.java_](https://github.com/nuecho/rivr-cookbook/blob/simple-recording/src/main/java/com/nuecho/rivr/cookbook/dialogue/Dialogue.java):
@@ -22,7 +22,7 @@ recording.setBeep(true);
 
 
 The `postAudioToServer` (defaults to `true`, explicitly set here for the tutorial purpose) instructs the VoiceXML platform
-to send back the audio file of the recording back to the server.  Doing so will allow the dialogue to manipulate the payload of
+to send back the audio file of the recording back to the server. Doing so will allow the dialogue to manipulate the payload of
 the recording (typically: write the audio file on the filesystem):
 
 >    [_Dialogue.java_](https://github.com/nuecho/rivr-cookbook/blob/simple-recording/src/main/java/com/nuecho/rivr/cookbook/dialogue/Dialogue.java):
@@ -32,9 +32,9 @@ recording.setPostAudioToServer(true);
 ```
 
 
-Note: Sending the audio file to the server is not the only thing you can do with a recirding. The `clientSideAssignationDestination` property can be set in
-order to store the audio file in a VoiceXML variable (i.e. on the platform, the client-side) and be played later in the dialogue using an `AudioFile`
-built from an expression.  See [[Recording with playback]] for more info.
+Note: Sending the audio file to the server is not the only thing you can do with a recording. The `clientSideAssignationDestination` property can be set in
+order to store the audio file in a VoiceXML variable (i.e. on the platform, the client-side) and be played later in the dialogue using an [`AudioFile`](http://nuecho.github.io/rivr/javadoc/com/nuecho/rivr/voicexml/turn/output/audio/AudioFile.html)
+built from an expression. See [[Recording with playback]] for more info.
 
 The `type` property sets the audio file format:
 
@@ -72,7 +72,7 @@ recording.setMaximumTime(Duration.seconds(20));
 ```
 
 
-Once we have our `Recording` we can build our interaction turn:
+Once we have our [`Recording`](http://nuecho.github.io/rivr/javadoc/com/nuecho/rivr/voicexml/turn/output/Recording.html) we can build our interaction turn:
 
 >    [_Dialogue.java_](https://github.com/nuecho/rivr-cookbook/blob/simple-recording/src/main/java/com/nuecho/rivr/cookbook/dialogue/Dialogue.java):
 
@@ -93,7 +93,7 @@ VoiceXmlInputTurn inputTurn = DialogueUtils.doTurn(interaction, context);
 ```
 
 
-If the recording succeeded, the `recordingInfo` property will be set in the `InputTurn`:
+If the recording succeeded, the `recordingInfo` property will be set in the [`InputTurn`](http://nuecho.github.io/rivr/javadoc/com/nuecho/rivr/core/channel/InputTurn.html):
 
 >    [_Dialogue.java_](https://github.com/nuecho/rivr-cookbook/blob/simple-recording/src/main/java/com/nuecho/rivr/cookbook/dialogue/Dialogue.java):
 
@@ -102,7 +102,7 @@ if (inputTurn.getRecordingInfo() != null) {
 ```
 
 
-The `RecordingInfo` exposes meta-data of the recording:
+The [`RecordingInfo`](http://nuecho.github.io/rivr/javadoc/com/nuecho/rivr/voicexml/turn/input/RecordingInfo.html) exposes meta-data of the recording:
 
 * `dtmfTerm`: If the recording ended because the user pressed a DTMF key, this property will contain the latter key.
 * `duration`: This contains the duration of the recording (in milliseconds).
@@ -118,7 +118,7 @@ logger.info("Recording duration: " + recordingInfo.getDuration());
 ```
 
 
-The `RecordingInfo` also contains the recording itself in the `file` property.
+The [`RecordingInfo`](http://nuecho.github.io/rivr/javadoc/com/nuecho/rivr/voicexml/turn/input/RecordingInfo.html) also contains the recording itself in the `file` property.
 
 * `contentType`: This property contains the the audio file format (e.g. "audio/x-wav").
 * `content`: This is the audio file itself, exposed as a `byte[]`.
@@ -147,7 +147,7 @@ outputStream.write(file.getContent());
 outputStream.close();
 ```
 
-  
+
 Note that you must also check for the `no-input` event as the user might have remained silence and no message
 has been recorded:
 

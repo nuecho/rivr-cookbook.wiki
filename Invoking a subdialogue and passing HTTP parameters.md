@@ -2,8 +2,8 @@
 
 This example shows how to invoke a VoiceXML subdialogue which requires HTTP parameters.
 
-We proceed as with [[Invoking a subdialogue]] but we define a `VariableList` that will contain 
-the various parameters.  Be careful as initial value for each parameter is a JavaScript expression, 
+We proceed as with [[Invoking a subdialogue]] but we define a [`VariableList`](http://nuecho.github.io/rivr/javadoc/com/nuecho/rivr/voicexml/turn/VariableList.html) that will contain
+the various parameters. Be careful as initial value for each parameter is a JavaScript expression,
 so don't forget relevant quoting:
 
 >    [_Dialogue.java_](https://github.com/nuecho/rivr-cookbook/blob/subdialogue-invocation-http-parameters/src/main/java/com/nuecho/rivr/cookbook/dialogue/Dialogue.java):

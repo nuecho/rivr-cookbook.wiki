@@ -1,8 +1,8 @@
 
 
-This example is very similar to [[Collecting DTMF]].  Here, we will allow the user to type the number while the prompt is being played.  This behaviour is also known as _barge-in_.
+This example is very similar to [[Collecting DTMF]]. Here, we will allow the user to type the number while the prompt is being played. This behaviour is also known as _barge-in_.
 
-In order to do that, we use a diffent signature of the `addPrompt` method.  We use the one where you can specify a `DtmfRecognition`:
+In order to do that, we use a diffent signature of the [`addPrompt`](http://nuecho.github.io/rivr/javadoc/com/nuecho/rivr/voicexml/turn/output/Interaction.Builder.html#addPrompt(com.nuecho.rivr.voicexml.turn.output.DtmfRecognition, com.nuecho.rivr.voicexml.turn.output.audio.AudioItem...)) method. We use the one where you can specify a [`DtmfRecognition`](http://nuecho.github.io/rivr/javadoc/com/nuecho/rivr/voicexml/turn/output/DtmfRecognition.html):
 
 >    [_Dialogue.java_](https://github.com/nuecho/rivr-cookbook/blob/barge-in-dtmf-interaction/src/main/java/com/nuecho/rivr/cookbook/dialogue/Dialogue.java):
 
@@ -13,10 +13,10 @@ Interaction interaction = interaction("get-dtmf")
 ```
 
 
-The `DtmfRecognition` object is used twice in this statement.  It is important to understand why:
+The [`DtmfRecognition`](http://nuecho.github.io/rivr/javadoc/com/nuecho/rivr/voicexml/turn/output/DtmfRecognition.html) object is used twice in this statement. It is important to understand why:
 
-1. The fact that we specify a `DtmfRecognition` _in the `addPrompt()` method_ indicates that the user can perform input _while the prompt is playing_.
-2. The fact that we specify a `DtmfRecognition` _in the `build()` method_ indicates that the user can also perform input _after the prompts are played_.
+1. The fact that we specify a [`DtmfRecognition`](http://nuecho.github.io/rivr/javadoc/com/nuecho/rivr/voicexml/turn/output/DtmfRecognition.html) _in the [`addPrompt`](http://nuecho.github.io/rivr/javadoc/com/nuecho/rivr/voicexml/turn/output/Interaction.Builder.html#addPrompt(com.nuecho.rivr.voicexml.turn.output.DtmfRecognition, com.nuecho.rivr.voicexml.turn.output.audio.AudioItem...)) method_ indicates that the user can perform input _while the prompt is playing_.
+2. The fact that we specify a [`DtmfRecognition`](http://nuecho.github.io/rivr/javadoc/com/nuecho/rivr/voicexml/turn/output/DtmfRecognition.html) _in the [`build`](http://nuecho.github.io/rivr/javadoc/com/nuecho/rivr/voicexml/turn/output/Interaction.Builder.html#build(com.nuecho.rivr.voicexml.turn.output.DtmfRecognition, com.nuecho.rivr.core.util.Duration, com.nuecho.rivr.voicexml.turn.output.audio.AudioItem...)) method_ indicates that the user can also perform input _after the prompts are played_.
 
 
 ---------------------------

@@ -1,6 +1,7 @@
 
 
-To use SSML for speech synthesis instead of plain old text, use the `SpeechSynthesis(org.w3c.DocumentFragment ssmlFragment)` constructor.  Here's how one could build a SSML document fragment:
+To use SSML for speech synthesis instead of plain old text, use the [`SpeechSynthesis`](http://nuecho.github.io/rivr/javadoc/com/nuecho/rivr/voicexml/turn/output/audio/SpeechSynthesis.html#SpeechSynthesis(org.w3c.dom.DocumentFragment)) constructor having an `org.w3c.dom.DocumentFragment` argument.
+Here's how one could build a SSML document fragment:
 
 >    [_Dialogue.java_](https://github.com/nuecho/rivr-cookbook/blob/message-ssml/src/main/java/com/nuecho/rivr/cookbook/dialogue/Dialogue.java):
 

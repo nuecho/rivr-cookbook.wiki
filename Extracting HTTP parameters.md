@@ -1,8 +1,8 @@
 
 
-This example shows how to extract HTTP parameters and used them in a dialogue.  The parameters can be passed in the query string (e.g. `http://localhost:8080/rivr-cookbook/dialogue?name=value`) or in the body of the request (content-type: application/x-www-form-urlencoded), such as a POST. 
+This example shows how to extract HTTP parameters and used them in a dialogue. The parameters can be passed in the query string (e.g. `http://localhost:8080/rivr-cookbook/dialogue?name=value`) or in the body of the request (content-type: application/x-www-form-urlencoded), such as a POST.
 
-HTTP parameters can be obtained in the `VoiceXmlFirstTurn` with the `getParameters()` method:
+HTTP parameters can be obtained in the [`VoiceXmlFirstTurn`](http://nuecho.github.io/rivr/javadoc/com/nuecho/rivr/voicexml/turn/first/VoiceXmlFirstTurn.html) with the [`getParameters`](http://nuecho.github.io/rivr/javadoc/com/nuecho/rivr/voicexml/turn/first/VoiceXmlFirstTurn.html#getParameters()) method:
 
 >    [_Dialogue.java_](https://github.com/nuecho/rivr-cookbook/blob/http-parameters/src/main/java/com/nuecho/rivr/cookbook/dialogue/Dialogue.java):
 

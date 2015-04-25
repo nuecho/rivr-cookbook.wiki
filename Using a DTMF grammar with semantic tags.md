@@ -1,10 +1,10 @@
 
 
 In the other DTMF recognition examples where a built-in grammar was used, we have rather used the _interpretation_ property of the
-recognition result because built-in grammars provide a _semantic interpretation_.  It is better to work with the interpretation than the raw utterance.
+recognition result because built-in grammars provide a _semantic interpretation_. It is better to work with the interpretation than the raw utterance.
 
 In our previous example ([[Using a DTMF grammar]]), the optional "1" will be part of the result if the caller has pressed the key, so we must deal with the fact that
-it may be present or not.  In other word, we need to do the normalization in the dialogue.  It's also possible that DTMF _utterance_ will
+it may be present or not. In other word, we need to do the normalization in the dialogue. It's also possible that DTMF _utterance_ will
 contains space between each digits (i.e. `5 1 4 5 5 5 1 2 3 4`), so there is another normalization to do there also.
 
 If the grammar provides semantic tags, you have control over what is returned in the recognition result.
@@ -72,7 +72,7 @@ if (inputTurn.getRecognitionInfo() != null) {
 ```
 
 
-Note that the phone number doesn't need any normalization at this point.  The optional country code will not be part of the interpretation.
+Note that the phone number doesn't need any normalization at this point. The optional country code will not be part of the interpretation.
 
 
 ---------------------------

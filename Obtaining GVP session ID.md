@@ -1,6 +1,6 @@
 
 
-GVP Session ID is exposed under `session.com.genesyslab.sessionid`.  We use a `Script` turn to retrieve it:
+GVP Session ID is exposed under `session.com.genesyslab.sessionid`. We use a [`Script`](http://nuecho.github.io/rivr/javadoc/com/nuecho/rivr/voicexml/turn/output/Script.html) turn to retrieve it:
 
 >    [_Dialogue.java_](https://github.com/nuecho/rivr-cookbook/blob/genesys-gvp-session-id/src/main/java/com/nuecho/rivr/cookbook/dialogue/Dialogue.java):
 

@@ -1,6 +1,6 @@
 
 
-This example shows how to tune DTMF recognition.  The parameters describe here are explained in detail in the VoiceXML specification,
+This example shows how to tune DTMF recognition. The parameters describe here are explained in detail in the VoiceXML specification,
 [Section 6.3.3](http://www.w3.org/TR/voicexml20/#dml6.3.3) and [Appendix D - Timing Properties / DTMF Grammar](http://www.w3.org/TR/voicexml20/#L9212)
 
 Let's start by having a grammar accepting a DTMF string between 5 and 10 digits long.
@@ -24,7 +24,7 @@ dtmfRecognition.setInterDigitTimeout(Duration.seconds(2));
 
 
 Another option you can configure is the DTMF _term char_, i.e. the DMTF key the caller can press in order to terminate the input.
-This is the DTMF equivalent of the _Enter_ key.  So the user can press the DTMF _term char_ once the input is done,
+This is the DTMF equivalent of the _Enter_ key. So the user can press the DTMF _term char_ once the input is done,
 not having to wait for the _inter-digit time-out_.
 
 >    [_Dialogue.java_](https://github.com/nuecho/rivr-cookbook/blob/dtmf-options/src/main/java/com/nuecho/rivr/cookbook/dialogue/Dialogue.java):
@@ -35,7 +35,7 @@ dtmfRecognition.setTermChar("*");
 
 
 The last parameter is _term time-out_, i.e. the time given to enter the term char once
-when no other character can be accepted (in our exemple, after the 10th digit).  The idea is to put a value
+when no other character can be accepted (in our exemple, after the 10th digit). The idea is to put a value
 for _term time-out_ that is shorter than _inter-digit time-out_ value.
 
 >    [_Dialogue.java_](https://github.com/nuecho/rivr-cookbook/blob/dtmf-options/src/main/java/com/nuecho/rivr/cookbook/dialogue/Dialogue.java):
@@ -45,7 +45,7 @@ dtmfRecognition.setTermTimeout(Duration.milliseconds(800));
 ```
 
 
-The `DtmfRecognition` can now be used to build the `Interaction`.
+The [`DtmfRecognition`](http://nuecho.github.io/rivr/javadoc/com/nuecho/rivr/voicexml/turn/output/DtmfRecognition.html) can now be used to build the [`Interaction`](http://nuecho.github.io/rivr/javadoc/com/nuecho/rivr/voicexml/turn/output/Interaction.html).
 Note that the time-out specify here (2 seconds) is the _no-input time-out_ (or simply _timeout_ in the VoiceXML terminology):
 
 >    [_Dialogue.java_](https://github.com/nuecho/rivr-cookbook/blob/dtmf-options/src/main/java/com/nuecho/rivr/cookbook/dialogue/Dialogue.java):

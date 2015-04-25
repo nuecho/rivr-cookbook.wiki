@@ -1,6 +1,6 @@
 
 
-To play multiple audio items (prerecorded audio file, speech synthesis, pause, etc...), You can make and process a series of `Message` turns but you can also play the list of audio items in the same `Message`:
+To play multiple audio items (prerecorded audio file, speech synthesis, pause, etc...), You can make and process a series of [`Message`](http://nuecho.github.io/rivr/javadoc/com/nuecho/rivr/voicexml/turn/output/Message.html) turns but you can also play the list of audio items in the same [`Message`](http://nuecho.github.io/rivr/javadoc/com/nuecho/rivr/voicexml/turn/output/Message.html):
 
 >    [_Dialogue.java_](https://github.com/nuecho/rivr-cookbook/blob/message-multiple-items/src/main/java/com/nuecho/rivr/cookbook/dialogue/Dialogue.java):
 

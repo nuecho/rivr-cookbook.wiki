@@ -78,7 +78,6 @@ Here's how this should be use in the dialogue:
 >    [_Dialogue.java_](https://github.com/nuecho/rivr-cookbook/blob/dtmf-grammar/src/main/java/com/nuecho/rivr/cookbook/dialogue/Dialogue.java):
 
 ```java
-
 GrammarItem dtmfGrammar = new GrammarReference(context.getContextPath()
                                                + "/grammars/phone-number.grxml");
 DtmfRecognition dtmfRecognition = new DtmfRecognition(dtmfGrammar);

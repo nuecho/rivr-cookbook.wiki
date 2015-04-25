@@ -1,6 +1,6 @@
 
 
-Sometime, it is required to play a message while giving the caller a way to interrupt it and skip the rest of it.  The following example explains how to do that.
+Sometime, it is required to play a message while giving the caller a way to interrupt it and skip the rest of it. The following example explains how to do that.
 
 First, we need to specify a DTMF grammar accepting a single digit:
 
@@ -21,8 +21,8 @@ dtmfRecognition.setTermChar("");
 ```
 
 
-Then we create the interaction using the `Interaction.Builder` and we only set the `DtmfRecognition` for the prompt.
-There is no parameter in the `build()` method since we do not want to perform recognition once the message is played.
+Then we create the interaction using the [`Interaction.Builder`](http://nuecho.github.io/rivr/javadoc/com/nuecho/rivr/voicexml/turn/output/Interaction.Builder.html) and we only set the [`DtmfRecognition`](http://nuecho.github.io/rivr/javadoc/com/nuecho/rivr/voicexml/turn/output/DtmfRecognition.html) for the prompt.
+There is no arguments in the [`build`](http://nuecho.github.io/rivr/javadoc/com/nuecho/rivr/voicexml/turn/output/Interaction.Builder.html#build()) method since we do not want to perform recognition once the message is played.
 
 >    [_Dialogue.java_](https://github.com/nuecho/rivr-cookbook/blob/interruptible-message/src/main/java/com/nuecho/rivr/cookbook/dialogue/Dialogue.java):
 
@@ -36,7 +36,7 @@ Interaction interaction = interaction("interruptible-message")
 ```
 
 
-If we need to check if the prompt has been interrupted, we can check if we got any DTMF recognition (a digit) or a no-match event (pound or asterisk).  We also must check for the _hang-up_ event.
+If we need to check if the prompt has been interrupted, we can check if we got any DTMF recognition (a digit) or a no-match event (pound or asterisk). We also must check for the _hang-up_ event.
 
 >    [_Dialogue.java_](https://github.com/nuecho/rivr-cookbook/blob/interruptible-message/src/main/java/com/nuecho/rivr/cookbook/dialogue/Dialogue.java):
 

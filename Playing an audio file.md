@@ -1,8 +1,8 @@
 
 
-To play a prerecorded audio file, an `AudioFile` object is needed. This object can be created by 
-a factory method.  Here, since we want to play an audio file from a location (URI or path), we will use the
-`AudioFile.fromLocation()` method.  This `AudioFile` must then be used in a `Message` output turn:
+To play a prerecorded audio file, an [`AudioFile`](http://nuecho.github.io/rivr/javadoc/com/nuecho/rivr/voicexml/turn/output/audio/AudioFile.html) object is needed. This object can be created by
+a factory method. Here, since we want to play an audio file from a location (URI or path), we will use the
+[`fromLocation`](http://nuecho.github.io/rivr/javadoc/com/nuecho/rivr/voicexml/turn/output/audio/AudioFile.html#fromLocation(java.lang.String)) static method. This [`AudioFile`](http://nuecho.github.io/rivr/javadoc/com/nuecho/rivr/voicexml/turn/output/audio/AudioFile.html) must then be used in a [`Message`](http://nuecho.github.io/rivr/javadoc/com/nuecho/rivr/voicexml/turn/output/Message.html) output turn:
 
 >    [_Dialogue.java_](https://github.com/nuecho/rivr-cookbook/blob/message-audio-file/src/main/java/com/nuecho/rivr/cookbook/dialogue/Dialogue.java):
 
@@ -14,8 +14,8 @@ DialogueUtils.doTurn(message, context);
 ```
 
 
-Note that here, the path of the audio file will be based on the _context path_, i.e. the path under which the application 
-is deployed on the web application server.  The context path is exposed as a property of the `VoiceXmlDialogueContext`.
+Note that here, the path of the audio file will be based on the _context path_, i.e. the path under which the application
+is deployed on the web application server. The context path is exposed as a property of the [`VoiceXmlDialogueContext`](http://nuecho.github.io/rivr/javadoc/com/nuecho/rivr/voicexml/dialogue/VoiceXmlDialogueContext.html).
 
 
 ---------------------------

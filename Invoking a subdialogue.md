@@ -1,9 +1,9 @@
 
 
 This example shows how to invoke a VoiceXML subdialogue as defined in the
-[VoiceXML specification](http://www.w3.org/TR/voicexml20/#dml2.3.4). 
+[VoiceXML specification](http://www.w3.org/TR/voicexml20/#dml2.3.4).
 
-The output turn required to invoke a subdialogue is a `SubdialogueCall`.  We pass the URL of the 
+The output turn required to invoke a subdialogue is a [`SubdialogueCall`](http://nuecho.github.io/rivr/javadoc/com/nuecho/rivr/voicexml/turn/output/SubdialogueCall.html). We pass the URL of the
 subdialogue in the constructor:
 
 >    [_Dialogue.java_](https://github.com/nuecho/rivr-cookbook/blob/subdialogue-invocation/src/main/java/com/nuecho/rivr/cookbook/dialogue/Dialogue.java):
@@ -31,7 +31,7 @@ VoiceXmlInputTurn inputTurn = DialogueUtils.doTurn(subdialogueCall, context);
 ```
 
 
-The subdialogue return values will be placed in the `value` property of the `InputTurn`.  Let's assume here
+The subdialogue return values will be placed in the `value` property of the [`InputTurn`](http://nuecho.github.io/rivr/javadoc/com/nuecho/rivr/core/channel/InputTurn.html). Let's assume here
 that our dialogue returned multiple named values. This will be available in the dialogue as a `JsonObject`:
 
 >    [_Dialogue.java_](https://github.com/nuecho/rivr-cookbook/blob/subdialogue-invocation/src/main/java/com/nuecho/rivr/cookbook/dialogue/Dialogue.java):

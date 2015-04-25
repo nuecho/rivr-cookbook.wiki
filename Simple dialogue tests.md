@@ -1,5 +1,5 @@
 
-Unit testing is one of Rivr most notable feature. It allows the developer to perform non-regression testing with automated tools.  Using this technique, you can
+Unit testing is one of Rivr most notable feature. It allows the developer to perform non-regression testing with automated tools. Using this technique, you can
 simulate hundreds of call in seconds.
 
 
@@ -62,7 +62,7 @@ public class Dialogue implements VoiceXmlDialogue {
 ```
 
 
-We first need to write a unit test class in which we will initialize a `VoiceXmlTestDialogueChannel` which is an implementation of `DialogueChannel` used for testing.  This implementation allows us to simulate responses from the VoiceXML platform such as recognition results and no-match events.
+We first need to write a unit test class in which we will initialize a [`VoiceXmlTestDialogueChannel`](http://nuecho.github.io/rivr/javadoc/com/nuecho/rivr/voicexml/test/VoiceXmlTestDialogueChannel.html) which is an implementation of [`DialogueChannel`](http://nuecho.github.io/rivr/javadoc/com/nuecho/rivr/core/channel/DialogueChannel.html) used for testing. This implementation allows us to simulate responses from the VoiceXML platform such as recognition results and no-match events.
 
 >    [_DialogueTest.java_](https://github.com/nuecho/rivr-cookbook/blob/junit-dialogue-test/src/test/java/com/nuecho/rivr/cookbook/test/DialogueTest.java):
 
@@ -135,7 +135,7 @@ private void startDialogue() {
 ```
 
 
-We then need to perform some kind of check to validate that the dialogue is executing correctly.  We know that the first thing the dialogue should do is to play the welcome message, so let's verify that:
+We then need to perform some kind of check to validate that the dialogue is executing correctly. We know that the first thing the dialogue should do is to play the welcome message, so let's verify that:
 
 >    [_DialogueTest.java_](https://github.com/nuecho/rivr-cookbook/blob/junit-dialogue-test/src/test/java/com/nuecho/rivr/cookbook/test/DialogueTest.java):
 
@@ -155,7 +155,7 @@ private void assertWelcomeMessage() {
 ```
 
 
-The `assertMessage()` method ensure that the dialogue is generating a `Message` turn and that the audio items are as expected:
+The `assertMessage()` method ensure that the dialogue is generating a [`Message`](http://nuecho.github.io/rivr/javadoc/com/nuecho/rivr/voicexml/turn/output/Message.html) turn and that the audio items are as expected:
 
 >    [_DialogueTest.java_](https://github.com/nuecho/rivr-cookbook/blob/junit-dialogue-test/src/test/java/com/nuecho/rivr/cookbook/test/DialogueTest.java):
 
@@ -169,8 +169,8 @@ private void assertMessage(AudioItem... expectedAudioItems) {
 ```
 
 
-Note that in this method, we use the `getLastStepAsOutputTurn()` method on our test dialogue channel to query the last _step_ that
-occured in the channel.  The step can be one of:
+Note that in this method, we use the [`getLastStepAsOutputTurn`](http://nuecho.github.io/rivr/javadoc/com/nuecho/rivr/core/test/TestDialogueChannel.html#getLastStepAsOutputTurn()) method on our test dialogue channel to query the last _step_ that
+occured in the channel. The step can be one of:
 
 * Output turn
 * Last turn
@@ -178,22 +178,22 @@ occured in the channel.  The step can be one of:
 
 Depending on the expected type of step at this point in the dialogue, we can invoke respectively
 
-* `mChannel.getLastStepAsOutputTurn()`
-* `mChannel.getLastStepAsLastTurn()`
-* `mChannel.getLastStepAsError()`
+* [`getLastStepAsOutputTurn`](http://nuecho.github.io/rivr/javadoc/com/nuecho/rivr/core/test/TestDialogueChannel.html#getLastStepAsOutputTurn())
+* [`getLastStepAsLastTurn`](http://nuecho.github.io/rivr/javadoc/com/nuecho/rivr/core/test/TestDialogueChannel.html#getLastStepAsLastTurn())
+* [`getLastStepAsError`](http://nuecho.github.io/rivr/javadoc/com/nuecho/rivr/core/test/TestDialogueChannel.html#getLastStepAsError())
 
 So the `assertMessage()` method will ensure
 
-1. that we have, at this point in the dialogue, an `OutputTurn` for which the type is `Message`
+1. that we have, at this point in the dialogue, an [`OutputTurn`](http://nuecho.github.io/rivr/javadoc/com/nuecho/rivr/core/channel/OutputTurn.html) for which the type is [`Message`](http://nuecho.github.io/rivr/javadoc/com/nuecho/rivr/voicexml/turn/output/Message.html)
 2. that the audio items of this message turn are as expected
 
-Note that we are only asserting some aspects of the `Message`.  We didn't test neither the `language` nor `barge-in` properties.
-Thus it's possible to make the test cases as sophisticated as needed.  There's always a trade-off between what is actually asserted in
-unit tests and the effort required to develop those test cases.  You have control over what you depth of assertion for each turn.
+Note that we are only asserting some aspects of the [`Message`](http://nuecho.github.io/rivr/javadoc/com/nuecho/rivr/voicexml/turn/output/Message.html). We didn't test neither the `language` nor `barge-in` properties.
+Thus it's possible to make the test cases as sophisticated as needed. There's always a trade-off between what is actually asserted in
+unit tests and the effort required to develop those test cases. You have control over what you depth of assertion for each turn.
 
-Geting back at our example, now we'll simulate the VoiceXML platform response.  In this case, since we have a message, the only possible response
-from the platform (beside an `error` event) is what we call a _no-action_, i.e. an input turn without any property set.  In order to simulate this platform response, we invoke the
-`processNoAction()` method on the dialogue channel:
+Geting back at our example, now we'll simulate the VoiceXML platform response. In this case, since we have a message, the only possible response
+from the platform (beside an `error` event) is what we call a _no-action_, i.e. an input turn without any property set. In order to simulate this platform response, we invoke the
+[`processNoAction`](http://nuecho.github.io/rivr/javadoc/com/nuecho/rivr/voicexml/test/VoiceXmlTestDialogueChannel.html#processNoAction()) method on the dialogue channel:
 
 >    [_DialogueTest.java_](https://github.com/nuecho/rivr-cookbook/blob/junit-dialogue-test/src/test/java/com/nuecho/rivr/cookbook/test/DialogueTest.java):
 
@@ -275,7 +275,7 @@ At this point, you may have noticed that we have always follow this pattern:
 
 Using a white line between each block will help you remain organized in you test case method code.
 
-To assert the result of the dialogue, we only need to assert the `LastTurn`:
+To assert the result of the dialogue, we only need to assert the [`LastTurn`](http://nuecho.github.io/rivr/javadoc/com/nuecho/rivr/core/channel/LastTurn.html):
 
 >    [_DialogueTest.java_](https://github.com/nuecho/rivr-cookbook/blob/junit-dialogue-test/src/test/java/com/nuecho/rivr/cookbook/test/DialogueTest.java):
 
@@ -302,8 +302,8 @@ private void assertExit(VariableList expectedVariables) {
 ```
 
 
-If we only run JUnit for the test case `testNormal()` we do not completely every outcome of the callflow.  This can be verified by running JUnit in conjunction
-with a coverage tool.  I will be using [Emma](http://emma.sourceforge.net/) with the [Eclipse plug-in](http://www.eclemma.org/):
+If we only run JUnit for the test case `testNormal()` we do not completely every outcome of the callflow. This can be verified by running JUnit in conjunction
+with a coverage tool. I will be using [Emma](http://emma.sourceforge.net/) with the [Eclipse plug-in](http://www.eclemma.org/):
 
 ![Emma code coverage in Eclipse](http://nuecho.github.io/rivr/cookbook-resources/0.9.3/eclipse-coverage-1.png "Emma code coverage in Eclipse")
 

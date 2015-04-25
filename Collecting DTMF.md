@@ -1,9 +1,9 @@
 
 
-This example shows how to collect a DTMF string from the caller.  It involves the `Interaction` turn which is created using the `Interaction.Builder`.
+This example shows how to collect a DTMF string from the caller. It involves the [`Interaction`](http://nuecho.github.io/rivr/javadoc/com/nuecho/rivr/voicexml/turn/output/Interaction.html) turn which is created using the [`Interaction.Builder`](http://nuecho.github.io/rivr/javadoc/com/nuecho/rivr/voicexml/turn/output/Interaction.Builder.html).
 
-The first thing we need to do is to create the `DtmfRecognition`.  This object contains the DTMF grammar used for DTMF recognition.
-There are a few [built-in grammars](http://www.w3.org/TR/voicexml20/#dmlABuiltins) specified in the VoiceXML specification.  We are going to use `digits`.
+The first thing we need to do is to create the [`DtmfRecognition`](http://nuecho.github.io/rivr/javadoc/com/nuecho/rivr/voicexml/turn/output/DtmfRecognition.html). This object contains the DTMF grammar used for DTMF recognition.
+There are a few [built-in grammars](http://www.w3.org/TR/voicexml20/#dmlABuiltins) specified in the VoiceXML specification. We are going to use `digits`.
 
 >    [_Dialogue.java_](https://github.com/nuecho/rivr-cookbook/blob/simple-dtmf-interaction/src/main/java/com/nuecho/rivr/cookbook/dialogue/Dialogue.java):
 
@@ -13,12 +13,12 @@ DtmfRecognition dtmfRecognition = new DtmfRecognition(dtmfGrammar);
 ```
 
 
-Then we need to build the interaction.  We are going to instanciate an `Interaction.Builder` for this task. There is two ways to get the `Interaction.Builder` object:
+Then we need to build the interaction. We are going to instanciate an [`Interaction.Builder`](http://nuecho.github.io/rivr/javadoc/com/nuecho/rivr/voicexml/turn/output/Interaction.Builder.html) for this task. There is two ways to get the [`Interaction.Builder`](http://nuecho.github.io/rivr/javadoc/com/nuecho/rivr/voicexml/turn/output/Interaction.Builder.html) object:
 
-1. by calling the static method `OutputTurns.interaction()` method 
-1. by using the constructor of `Interaction.Builder` directly
+1. by calling the static method [`interaction`](http://nuecho.github.io/rivr/javadoc/com/nuecho/rivr/voicexml/turn/output/OutputTurns.html#interaction(java.lang.String))
+2. by using the constructor of [`Interaction.Builder`](http://nuecho.github.io/rivr/javadoc/com/nuecho/rivr/voicexml/turn/output/Interaction.Builder.html#Interaction.Builder(java.lang.String)) directly
 
-We'll use the first method. 
+We'll use the first method.
 
 >    [_Dialogue.java_](https://github.com/nuecho/rivr-cookbook/blob/simple-dtmf-interaction/src/main/java/com/nuecho/rivr/cookbook/dialogue/Dialogue.java):
 
@@ -27,7 +27,7 @@ Interaction interaction = interaction("get-dtmf")
 ```
 
 
-Note that we've used a static import for the `interaction()` method:
+Note that we've used a static import for the [`interaction`](http://nuecho.github.io/rivr/javadoc/com/nuecho/rivr/core/test/TestDialogueChannel.html#interaction(java.lang.String)) method:
 
 >    [_Dialogue.java_](https://github.com/nuecho/rivr-cookbook/blob/simple-dtmf-interaction/src/main/java/com/nuecho/rivr/cookbook/dialogue/Dialogue.java):
 
@@ -36,7 +36,7 @@ import static com.nuecho.rivr.voicexml.turn.output.OutputTurns.*;
 ```
 
 
-Then we need to specify the prompts that we are going to use.  This is done with the `addPrompt()` method.  Here we just use a `SpeechSynthesis` message.
+Then we need to specify the prompts that we are going to use. This is done with the [`addPrompt`](http://nuecho.github.io/rivr/javadoc/com/nuecho/rivr/voicexml/turn/output/Interaction.Builder.html#addPrompt(com.nuecho.rivr.voicexml.turn.output.audio.AudioItem...)) method. Here we just use a [`SpeechSynthesis`](http://nuecho.github.io/rivr/javadoc/com/nuecho/rivr/voicexml/turn/output/audio/SpeechSynthesis.html) message.
 
 >    [_Dialogue.java_](https://github.com/nuecho/rivr-cookbook/blob/simple-dtmf-interaction/src/main/java/com/nuecho/rivr/cookbook/dialogue/Dialogue.java):
 
@@ -45,8 +45,8 @@ Then we need to specify the prompts that we are going to use.  This is done with
 ```
 
 
-To create the `Interaction` itself, we invoke the `build()` method and we pass the `DtmfRecognition` object, meaning that we want to
-perform DTMF recognition immediately after prompts are played.  We also need to specify the time-out value, i.e. the time before a `no-input` event is raised.
+To create the [`Interaction`](http://nuecho.github.io/rivr/javadoc/com/nuecho/rivr/voicexml/turn/output/Interaction.html) itself, we invoke the [`build`](http://nuecho.github.io/rivr/javadoc/com/nuecho/rivr/voicexml/turn/output/Interaction.Builder.html#build(com.nuecho.rivr.voicexml.turn.output.DtmfRecognition, com.nuecho.rivr.core.util.Duration, com.nuecho.rivr.voicexml.turn.output.audio.AudioItem...)) method and we pass the [`DtmfRecognition`](http://nuecho.github.io/rivr/javadoc/com/nuecho/rivr/voicexml/turn/output/DtmfRecognition.html) object, meaning that we want to
+perform DTMF recognition immediately after prompts are played. We also need to specify the time-out value, i.e. the time before a `no-input` event is raised.
 
 >    [_Dialogue.java_](https://github.com/nuecho/rivr-cookbook/blob/simple-dtmf-interaction/src/main/java/com/nuecho/rivr/cookbook/dialogue/Dialogue.java):
 
@@ -55,7 +55,7 @@ perform DTMF recognition immediately after prompts are played.  We also need to 
 ```
 
 
-Now that we have an `Interaction`, we can execute it and receive the `InputTurn` which contains the result of this interaction.
+Now that we have an [`Interaction`](http://nuecho.github.io/rivr/javadoc/com/nuecho/rivr/voicexml/turn/output/Interaction.html), we can execute it and receive the [`InputTurn`](http://nuecho.github.io/rivr/javadoc/com/nuecho/rivr/core/channel/InputTurn.html) which contains the result of this interaction.
 
 >    [_Dialogue.java_](https://github.com/nuecho/rivr-cookbook/blob/simple-dtmf-interaction/src/main/java/com/nuecho/rivr/cookbook/dialogue/Dialogue.java):
 
@@ -64,13 +64,13 @@ VoiceXmlInputTurn inputTurn = DialogueUtils.doTurn(interaction, context);
 ```
 
 
-We now need to inspect the result in order to know what has been done by the user.  We are going to deal with the following two outcomes
+We now need to inspect the result in order to know what has been done by the user. We are going to deal with the following two outcomes
 
 1. The user has typed a number
 2. The user hasn't enter anything
 
 Actually, other outcomes are possible (e.g. hang-up, error) but we'll ignore that for now for the sake of simplicity.
-The `InputTurn` contains a `recognitionInfo` property which gives us acces to the recognition result.
+The [`InputTurn`](http://nuecho.github.io/rivr/javadoc/com/nuecho/rivr/core/channel/InputTurn.html) contains a `recognitionInfo` property which gives us acces to the recognition result.
 
 >    [_Dialogue.java_](https://github.com/nuecho/rivr-cookbook/blob/simple-dtmf-interaction/src/main/java/com/nuecho/rivr/cookbook/dialogue/Dialogue.java):
 

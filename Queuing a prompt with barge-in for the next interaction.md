@@ -1,6 +1,6 @@
 
 
-First, we need to disable to fetchaudio property.  Maybe the platform default is already empty, but to make sure:
+First, we need to disable to fetchaudio property. Maybe the platform default is already empty, but to make sure:
 
 >    [_Dialogue.java_](https://github.com/nuecho/rivr-cookbook/blob/message-barge-in/src/main/java/com/nuecho/rivr/cookbook/dialogue/Dialogue.java):
 
@@ -27,7 +27,7 @@ DialogueUtils.doTurn(message, context);
 ```
 
 
-Now, in the next interaction, the VoiceXML prompt queue will be flush because we are entering a _waiting state_.  Since barge-in flag was set,
+Now, in the next interaction, the VoiceXML prompt queue will be flush because we are entering a _waiting state_. Since barge-in flag was set,
 the user can press a digit during the message and the interaction will complete.
 
 >    [_Dialogue.java_](https://github.com/nuecho/rivr-cookbook/blob/message-barge-in/src/main/java/com/nuecho/rivr/cookbook/dialogue/Dialogue.java):

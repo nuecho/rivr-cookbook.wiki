@@ -1,6 +1,6 @@
 
 
-To play a speech synthesis message (a.k.a. text-to-speech or TTS), a `SpeechSynthesis` object is needed:
+To play a speech synthesis message (a.k.a. text-to-speech or TTS), a [`SpeechSynthesis`](http://nuecho.github.io/rivr/javadoc/com/nuecho/rivr/voicexml/turn/output/audio/SpeechSynthesis.html) object is needed:
 
 >    [_Dialogue.java_](https://github.com/nuecho/rivr-cookbook/blob/message-speech-synthesis/src/main/java/com/nuecho/rivr/cookbook/dialogue/Dialogue.java):
 

@@ -2,14 +2,14 @@
 
 This example assumes a SIP Server integration (not the CTI connector).
 
-This example shows how to extract user data sent by the SIP Server at the beggining of the call.  The SIP server sends the user
+This example shows how to extract user data sent by the SIP Server at the beggining of the call. The SIP server sends the user
 data in specific headers of the SIP INVITE message, typically the ones prefixed with `X-Genesys-`:
 
     X-Genesys-CustomerName: Peter Johnson
     X-Genesys-AccountNumber: 55534-53124-67110
 
 GVP will map these headers to the `session.com.genesyslab.userdata` object, making it available to the VoiceXML application. We only
-need to use a `Script` to retrieve it:
+need to use a [`Script`](http://nuecho.github.io/rivr/javadoc/com/nuecho/rivr/voicexml/turn/output/Script.html) to retrieve it:
 
 >    [_Dialogue.java_](https://github.com/nuecho/rivr-cookbook/blob/genesys-gvp-read-user-data/src/main/java/com/nuecho/rivr/cookbook/dialogue/Dialogue.java):
 

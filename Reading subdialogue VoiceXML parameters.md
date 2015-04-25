@@ -1,7 +1,7 @@
 
 
-First, make sure you understand the [[Implementing a subdialogue]] example.  The following example will show you
-how to read the parameters sent to a subdialogue using the `<param>` VoiceXML element: 
+First, make sure you understand the [[Implementing a subdialogue]] example. The following example will show you
+how to read the parameters sent to a subdialogue using the `<param>` VoiceXML element:
 
 >    [_main.vxml_](https://github.com/nuecho/rivr-cookbook/blob/subdialogue-implementation-voicexml-parameter/src/main/webapp/main.vxml):
 
@@ -11,8 +11,8 @@ how to read the parameters sent to a subdialogue using the `<param>` VoiceXML el
   <param name="promptText2" value="Enter another number" />
 ```
 
-    
-We are going the obtain the subdialogue parameters by declaring variables in the first output turn of the dialogue:   
+
+We are going the obtain the subdialogue parameters by declaring variables in the first output turn of the dialogue:
 
 >    [_Dialogue.java_](https://github.com/nuecho/rivr-cookbook/blob/subdialogue-implementation-voicexml-parameter/src/main/java/com/nuecho/rivr/cookbook/dialogue/Dialogue.java):
 
@@ -23,10 +23,10 @@ parameters.addWithString("promptText2", "Enter a number");
 ```
 
 
-Note that the variable declaration can contain an initial expression.  In this case, the expression will act as the 
-default value of the parameters.  This is shown above with the `promptText2` parameter.
+Note that the variable declaration can contain an initial expression. In this case, the expression will act as the
+default value of the parameters. This is shown above with the `promptText2` parameter.
 
-Those declaration must be included in a `Script` turn:
+Those declaration must be included in a [`Script`](http://nuecho.github.io/rivr/javadoc/com/nuecho/rivr/voicexml/turn/output/Script.html) turn:
 
 >    [_Dialogue.java_](https://github.com/nuecho/rivr-cookbook/blob/subdialogue-implementation-voicexml-parameter/src/main/java/com/nuecho/rivr/cookbook/dialogue/Dialogue.java):
 
@@ -37,7 +37,7 @@ script.setVariables(parameters);
 
 
 This turn is then executed and the subdialogue parameters are available as properties of the `jsonValue`:
-  
+
 >    [_Dialogue.java_](https://github.com/nuecho/rivr-cookbook/blob/subdialogue-implementation-voicexml-parameter/src/main/java/com/nuecho/rivr/cookbook/dialogue/Dialogue.java):
 
 ```java
