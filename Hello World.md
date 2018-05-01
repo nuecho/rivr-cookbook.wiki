@@ -2,7 +2,7 @@
 
 This example shows how to implement a simple dialogue. It only plays a single message and then hang-up.
 
-First step is to provide an implementation of [`VoiceXmlDialogue`](http://nuecho.github.io/rivr/javadoc/com/nuecho/rivr/voicexml/dialogue/VoiceXmlDialogue.html) and code the dialogue in the [`run`](http://nuecho.github.io/rivr/javadoc/com/nuecho/rivr/core/dialogue/Dialogue.html#run(F, C)) method:
+First step is to provide an implementation of [`VoiceXmlDialogue`](http://nuecho.github.io/rivr/javadoc/com/nuecho/rivr/voicexml/dialogue/VoiceXmlDialogue.html) and code the dialogue in the [`run`](http://nuecho.github.io/rivr/javadoc/com/nuecho/rivr/core/dialogue/Dialogue.html#run(F,%20C)) method:
 
 >    [_Dialogue.java_](https://github.com/nuecho/rivr-cookbook/blob/hello-world/src/main/java/com/nuecho/rivr/cookbook/dialogue/Dialogue.java):
 

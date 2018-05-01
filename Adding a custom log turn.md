@@ -31,11 +31,11 @@ Now we need to provide a method to generate VoiceXML content. We have the choice
 one of the following methods:
 
   * [`createVoiceXmlDocument`](http://nuecho.github.io/rivr/javadoc/com/nuecho/rivr/voicexml/turn/output/VoiceXmlOutputTurn.html#createVoiceXmlDocument(com.nuecho.rivr.voicexml.dialogue.VoiceXmlDialogueContext))
-  * [`fillVoiceXmlDocument`](http://nuecho.github.io/rivr/javadoc/com/nuecho/rivr/voicexml/turn/output/VoiceXmlOutputTurn.html#fillVoiceXmlDocument(org.w3c.dom.Document, org.w3c.dom.Element, com.nuecho.rivr.voicexml.dialogue.VoiceXmlDialogueContext))
+  * [`fillVoiceXmlDocument`](http://nuecho.github.io/rivr/javadoc/com/nuecho/rivr/voicexml/turn/output/VoiceXmlOutputTurn.html#fillVoiceXmlDocument(org.w3c.dom.Document,%20org.w3c.dom.Element,%20com.nuecho.rivr.voicexml.dialogue.VoiceXmlDialogueContext))
 
 If we override [`createVoiceXmlDocument`](http://nuecho.github.io/rivr/javadoc/com/nuecho/rivr/voicexml/turn/output/VoiceXmlOutputTurn.html#createVoiceXmlDocument(com.nuecho.rivr.voicexml.dialogue.VoiceXmlDialogueContext)), 
 we need to generate every bit of the VoiceXML document. However, if we override 
-[`fillVoiceXmlDocument`](http://nuecho.github.io/rivr/javadoc/com/nuecho/rivr/voicexml/turn/output/VoiceXmlOutputTurn.html#fillVoiceXmlDocument(org.w3c.dom.Document, org.w3c.dom.Element, com.nuecho.rivr.voicexml.dialogue.VoiceXmlDialogueContext))
+[`fillVoiceXmlDocument`](http://nuecho.github.io/rivr/javadoc/com/nuecho/rivr/voicexml/turn/output/VoiceXmlOutputTurn.html#fillVoiceXmlDocument(org.w3c.dom.Document,%20org.w3c.dom.Element,%20com.nuecho.rivr.voicexml.dialogue.VoiceXmlDialogueContext))
 most of the document is already built. So we're provided with a template in which we only need to place 
 content in a VoiceXML form:
 
@@ -90,7 +90,7 @@ The template will contain all the relevant error handling elements and everythin
 back to the dialogue servlet (i.e. the `submitForm`). When creating a custom turn, all that is required is to
 *goto* the `submitForm` at the end.
 
-So let's override the [`fillVoiceXmlDocument`](http://nuecho.github.io/rivr/javadoc/com/nuecho/rivr/voicexml/turn/output/VoiceXmlOutputTurn.html#fillVoiceXmlDocument(org.w3c.dom.Document, org.w3c.dom.Element, com.nuecho.rivr.voicexml.dialogue.VoiceXmlDialogueContext)).
+So let's override the [`fillVoiceXmlDocument`](http://nuecho.github.io/rivr/javadoc/com/nuecho/rivr/voicexml/turn/output/VoiceXmlOutputTurn.html#fillVoiceXmlDocument(org.w3c.dom.Document,%20org.w3c.dom.Element,%20com.nuecho.rivr.voicexml.dialogue.VoiceXmlDialogueContext)).
 
 >    [_LogTurn.java_](https://github.com/nuecho/rivr-cookbook/blob/log-turn/src/main/java/com/nuecho/rivr/cookbook/turns/LogTurn.java):
 

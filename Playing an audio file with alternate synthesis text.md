@@ -1,7 +1,7 @@
 
 
 It is possible to play altenate content whenever an audio cannot be played (i.e. fetch problem, bad file format, etc). The
-alternate text can be specified as the second argument of the [`fromLocation`](http://nuecho.github.io/rivr/javadoc/com/nuecho/rivr/voicexml/turn/output/audio/AudioFile.html#fromLocation(java.lang.String, java.lang.String)) factory method:
+alternate text can be specified as the second argument of the [`fromLocation`](http://nuecho.github.io/rivr/javadoc/com/nuecho/rivr/voicexml/turn/output/audio/AudioFile.html#fromLocation(java.lang.String,%20java.lang.String)) factory method:
 
 >    [_Dialogue.java_](https://github.com/nuecho/rivr-cookbook/blob/message-audio-file-with-alternate/src/main/java/com/nuecho/rivr/cookbook/dialogue/Dialogue.java):
 

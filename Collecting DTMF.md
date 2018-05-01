@@ -45,7 +45,7 @@ Then we need to specify the prompts that we are going to use. This is done with 
 ```
 
 
-To create the [`Interaction`](http://nuecho.github.io/rivr/javadoc/com/nuecho/rivr/voicexml/turn/output/Interaction.html) itself, we invoke the [`build`](http://nuecho.github.io/rivr/javadoc/com/nuecho/rivr/voicexml/turn/output/Interaction.Builder.html#build(com.nuecho.rivr.voicexml.turn.output.DtmfRecognition, com.nuecho.rivr.core.util.Duration, com.nuecho.rivr.voicexml.turn.output.audio.AudioItem...)) method and we pass the [`DtmfRecognition`](http://nuecho.github.io/rivr/javadoc/com/nuecho/rivr/voicexml/turn/output/DtmfRecognition.html) object, meaning that we want to
+To create the [`Interaction`](http://nuecho.github.io/rivr/javadoc/com/nuecho/rivr/voicexml/turn/output/Interaction.html) itself, we invoke the [`build`](http://nuecho.github.io/rivr/javadoc/com/nuecho/rivr/voicexml/turn/output/Interaction.Builder.html#build(com.nuecho.rivr.voicexml.turn.output.DtmfRecognition,%20com.nuecho.rivr.core.util.Duration,%20com.nuecho.rivr.voicexml.turn.output.audio.AudioItem...)) method and we pass the [`DtmfRecognition`](http://nuecho.github.io/rivr/javadoc/com/nuecho/rivr/voicexml/turn/output/DtmfRecognition.html) object, meaning that we want to
 perform DTMF recognition immediately after prompts are played. We also need to specify the time-out value, i.e. the time before a `no-input` event is raised.
 
 >    [_Dialogue.java_](https://github.com/nuecho/rivr-cookbook/blob/simple-dtmf-interaction/src/main/java/com/nuecho/rivr/cookbook/dialogue/Dialogue.java):
