@@ -3,7 +3,7 @@
 ![Rivr logo](http://rivr.nuecho.com/img/logo.png)
 
 # Cookbook
-_A collection a various recipes explaining how to achieve various tasks with Rvir_
+_A collection a various recipes explaining how to achieve various tasks with Rivr_
 
 </center>
 
