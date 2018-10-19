@@ -108,8 +108,8 @@ public void testNormal() {
 
     mChannel.processNoAction();
     VariableList expectedVariables = new VariableList();
-    expectedVariables.addWithExpression("status", "'success'");
-    expectedVariables.addWithExpression("number", "'123456'");
+    expectedVariables.addWithExpression("status", "\"success\"");
+    expectedVariables.addWithExpression("number", "\"123456\"");
     assertExit(expectedVariables);
 }
 ```
@@ -281,8 +281,8 @@ To assert the result of the dialogue, we only need to assert the [`LastTurn`](ht
 
 ```java
 VariableList expectedVariables = new VariableList();
-expectedVariables.addWithExpression("status", "'success'");
-expectedVariables.addWithExpression("number", "'123456'");
+expectedVariables.addWithExpression("status", "\"success\"");
+expectedVariables.addWithExpression("number", "\"123456\"");
 assertExit(expectedVariables);
 ```
 
@@ -337,7 +337,7 @@ public void testNoInput() {
 
     mChannel.processNoAction();
     VariableList expectedVariables = new VariableList();
-    expectedVariables.addWithExpression("status", "'error'");
+    expectedVariables.addWithExpression("status", "\"error\"");
     assertExit(expectedVariables);
 }
 
@@ -366,7 +366,7 @@ public void testNoMatch() {
 
     mChannel.processNoAction();
     VariableList expectedVariables = new VariableList();
-    expectedVariables.addWithExpression("status", "'error'");
+    expectedVariables.addWithExpression("status", "\"error\"");
     assertExit(expectedVariables);
 }
 
@@ -386,7 +386,7 @@ public void testOtherEvent() {
 
     mChannel.processEvent("unexpectedevent");
     VariableList expectedVariables = new VariableList();
-    expectedVariables.addWithExpression("status", "'error'");
+    expectedVariables.addWithExpression("status", "\"error\"");
     assertExit(expectedVariables);
 }
 ```
