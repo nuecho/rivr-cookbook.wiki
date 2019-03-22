@@ -1,6 +1,6 @@
 <center>
 
-![Rivr logo](http://rivr.nuecho.com/img/logo.png)
+![Rivr logo](http://nuecho.github.io/rivr/images/rivr-logo.png)
 
 # Cookbook
 _A collection a various recipes explaining how to achieve various tasks with Rivr_
